@@ -1,0 +1,12 @@
+node_modules/
+.next/
+node-*/
+*.zip
+*.log
+.env*
+*.[pP][dD][fF]
+*.tsbuildinfo
+preview.png
+.tools/
+screenshots/
+next-env.d.ts
