@@ -62,7 +62,7 @@ Use the actual publication date as a quoted ISO string. Use unique plain-text le
 
 ## Contact and search engines
 
-Create .env.local or configure environment variables on the host. Keep credentials server-side. The form posts JSON to /api/contact. Supply RESEND_API_KEY, a provider-verified CONTACT_FROM address and the private recipient CONTACT_TO. With missing values the endpoint returns 503. Success means acceptance by the provider, with no inbox delivery guarantee. No messages are stored locally.
+Create .env.local or configure environment variables on the host. Keep credentials server-side. The form posts JSON to /api/contact. Set CONTACT_TO to the private recipient. For Google Workspace use CONTACT_FROM with the full Google mailbox address and GOOGLE_APP_PASSWORD with a dedicated app password. Alternatively set RESEND_API_KEY and a verified CONTACT_FROM address. Google takes precedence when both are configured. Never commit credentials. With missing values the endpoint returns 503. Success means acceptance by the provider, with no inbox delivery guarantee. No messages are stored locally.
 
 The route checks request origin when supplied, field lengths, email format, body size and a honeypot. Six attempts per minute share one process-local bucket unless TRUST_PROXY=true behind a proxy that overwrites X-Real-IP. Use a shared rate limiter for multiple instances and test sender authentication and delivery before deployment.
 

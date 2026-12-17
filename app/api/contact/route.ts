@@ -1,3 +1,5 @@
+import nodemailer from "nodemailer";
+
 const attempts = new Map<string, number[]>();
 const reply = (message: string, status: number) =>
   Response.json({ message }, { status });
@@ -51,6 +53,32 @@ export async function POST(req: Request) {
   )
     return reply("Check the fields and enter a valid email address.", 400);
   const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO } = process.env;
+  const { GOOGLE_APP_PASSWORD } = process.env;
+  if (GOOGLE_APP_PASSWORD && CONTACT_FROM && CONTACT_TO) {
+    const transport = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user: CONTACT_FROM, pass: GOOGLE_APP_PASSWORD },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 15000,
+      disableFileAccess: true,
+      disableUrlAccess: true,
+    });
+    try {
+      await transport.sendMail({
+        from: CONTACT_FROM,
+        to: CONTACT_TO,
+        replyTo: { name: "", address: data.Email },
+        subject: "Portfolio inquiry: " + data.Subject,
+        text: data.Name + " <" + data.Email + ">\n\n" + data.Message,
+      });
+      return reply("Thank you. The email service accepted your message.", 200);
+    } catch {
+      return reply("Could not confirm submission. Please try again later.", 502);
+    }
+  }
   if (!RESEND_API_KEY || !CONTACT_FROM || !CONTACT_TO)
     return reply(
       "Email delivery is not configured. Your message was not sent.",
