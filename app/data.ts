@@ -46,7 +46,7 @@ export const experience: Entry[] = [
     },
     date: "08/2025 – 08/2026",
     contributions: [
-      "I trained an NLP ensemble on 200,000 billing records to flag high-risk claims for review. It achieved about 90% accuracy on test data.",
+      "I trained an NLP ensemble on 200,000 billing records to flag high-risk claims for review. It achieved over 90% accuracy on test data.",
       "I built phone agents with LiveKit, Deepgram and n8n. By reworking the audio pipeline, I cut response time from 3 seconds to 0.2 seconds.",
       "I built Cirrus AI to transcribe calls, score call quality and create follow-up tasks, reducing manual review work.",
       "I automated billing steps and voice agent workflows with n8n to save clinic staff time on routine tasks.",
@@ -228,21 +228,35 @@ export const projects: Item[] = [
   },
   {
     slug: "claims",
-    title: "Claims risk detection",
+    title: "Medical claim rejection prediction",
     category: "Machine Learning",
-    image: "/search.svg",
+    image: "/claims.webp",
     featured: true,
-    tags: ["NLP", "Ensemble learning"],
-    summary:
-      "An NLP model helps billing staff identify high-risk claims for closer review.",
+    tags: [
+      "NLP",
+      "Ensemble learning",
+      "Text classification",
+      "U.S. medical billing"
+    ],
+    summary: "At CareCloud, I trained multiple NLP models on 200,000 billing records. Together they flagged claims at risk of rejection with over 90% test accuracy.",
+    overview: "Which claims should a billing specialist check first? I built a machine learning system at CareCloud that learns from past rejections and flags new U.S. medical claims for review before submission.",
+    metrics: [
+      [
+        "200,000",
+        "Billing records"
+      ],
+      [
+        "90%+",
+        "Test accuracy"
+      ]
+    ],
     sections: {
-      "Manual review":
-        "At CareCloud, billing staff had to identify potentially risky claims by hand.",
-      "Model design":
-        "I built an ensemble of natural language processing models using 200,000 billing records. The system flags high-risk claims for staff to review.",
-      Evaluation:
-        "The model achieved approximately 90% accuracy in identifying high-risk claims.",
-    },
+      "Why claims come back": "In U.S. medical billing, a claim can fail an electronic check before the insurer decides whether to pay. For example, a missing required field can send a Medicare claim back for correction and resubmission. At CareCloud, billing staff had to spot risky claims manually.",
+      "Training on past rejections": "I treated rejection risk as a classification problem. My training data included previously rejected claims. I used natural language processing (NLP) to learn which patterns in billing text were associated with those outcomes. The goal was to recognize similar patterns in a new claim while there was still time to check it.",
+      "Combining multiple models": "I trained several classifiers and combined their predictions in an ensemble. Individual models can disagree on a claim. The ensemble combines those separate judgments into one flag that helps the billing specialist decide which claims to check first.",
+      "A billing review example": "Imagine a specialist preparing a batch of claims. One gets flagged. The specialist compares the entry with the source record, checks the required fields and corrects any discrepancy before submitting it. The flag sets the review priority. The specialist decides what to change.",
+      "What 90%+ accuracy means": "On the test set, the ensemble classified more than nine out of ten claims correctly overall. To assess the impact on a billing team, I would also measure recall to see how many actual rejections the system catches, and precision to see what share of flagged claims actually faced rejection."
+    }
   },
   {
     slug: "cirrus",
