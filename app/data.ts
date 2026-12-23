@@ -260,20 +260,24 @@ export const projects: Item[] = [
   },
   {
     slug: "cirrus",
-    title: "Cirrus AI",
-    category: "Automation",
-    image: "/drift.svg",
+    title: "Cirrus AI · Call quality analytics",
+    category: "Speech analytics",
+    image: "/cirrus.webp",
     featured: true,
-    tags: ["Transcription", "Workflow automation"],
-    summary:
-      "A call review tool turns conversations into transcripts, quality scores and follow-up tasks.",
+    tags: [
+      "Speech-to-text",
+      "Quality assurance",
+      "Task extraction",
+      "Workflow automation"
+    ],
+    summary: "I built a tool at CareCloud that transcribes patient calls, scores call quality and assigns follow-up tasks. It reduced manual review work for staff.",
+    overview: "A patient ends a call expecting a callback. How does that promise reach the person who needs to act on it? I built Cirrus AI at CareCloud to turn recorded conversations into transcripts, quality scores and assigned tasks.",
     sections: {
-      "Call review":
-        "At CareCloud, reviewing calls and keeping track of follow-up work took staff time.",
-      Workflow:
-        "I built Cirrus AI to transcribe each call, score its quality and assign follow-up tasks.",
-      Outcome:
-        "The tool reduced the amount of manual work involved in reviewing calls.",
-    },
+      "What gets missed after a call": "Reviewers had two jobs. They needed to assess how the agent handled the conversation and identify any work left open. A callback promised in the final seconds of a long recording could mean listening through the entire call to find one sentence.",
+      "From audio to a quality score": "I connected automatic speech recognition (ASR) with call quality scoring. The transcript gives reviewers the wording of the exchange. The score helps them decide which calls deserve a closer look, and they can use the transcript to check the context behind a rating.",
+      "Turning a promise into a task": "Consider this example. A patient asks to move an appointment. The agent replies, “I’ll check with scheduling and call you back this afternoon.” The follow-up task is to check availability and call the patient today. Recording the appointment as rescheduled would be premature.",
+      "Less manual review at CareCloud": "Cirrus AI reduced the manual work involved in reviewing calls. Staff could start with a transcript, a quality score and an assigned follow-up. That gave reviewers a specific question to investigate and the person handling the callback a clear next step.",
+      "How I would test for missed commitments": "I would compare extracted tasks with a set of calls independently reviewed by staff. I would measure how often the system catches genuine commitments and how often it creates unnecessary tasks. A useful test pair is “I already called” and “I’ll call later.” Only the second leaves a callback open."
+    }
   },
 ];
