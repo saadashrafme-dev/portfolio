@@ -133,6 +133,7 @@ export type Item = {
   demo?: string;
   video?: string;
   shots?: string[];
+  overview?: string;
   metrics?: [string, string][];
   examples?: { after: string; images: [string, string][] };
   features?: string[];
@@ -145,12 +146,9 @@ export const projects: Item[] = [
     category: "Computer Vision",
     image: "/podda.webp",
     featured: true,
-    tags: [
-      "Kotlin",
-      "TensorFlow Lite",
-      "CNN"
-    ],
-    summary: "I built an Android app that checks a leaf photo offline in 0.85 seconds on average and explains the result in Urdu or English.",
+    tags: ["Python", "TensorFlow", "Keras", "CNN", "TensorFlow Lite", "Kotlin", "Android"],
+    summary: "I trained a CNN to classify 43 leaf conditions and deployed it offline on Android. The model achieved 99.40% accuracy on held-out images.",
+    overview: "For my bachelor’s thesis, I built the full image classification pipeline in Python, TensorFlow and Keras. I then quantized the model and integrated it into a Kotlin app so farmers could check a leaf offline and read guidance in Urdu or English.",
     metrics: [
       [
         "99.40%",
@@ -166,10 +164,10 @@ export const projects: Item[] = [
       ]
     ],
     sections: {
-      "A leaf photo and no signal": "A farmer spots yellow patches on a tomato leaf. What could be causing them? A cloud service is little help in a field with unreliable reception. For my 2025 computer science thesis at the Institute of Space Technology in Islamabad, I built PODDA to answer that first question on the phone itself.",
+      "A leaf photo and no signal": "A farmer spots yellow patches on a tomato leaf. What could be causing them? A cloud service is little help in a field with unreliable reception. That constraint shaped my 2025 project at the Institute of Space Technology in Islamabad. Both the classifier and the guidance had to work without a network connection.",
       "Two predictions from the Android app": "Users take a picture or choose one from the gallery. In these two examples, PODDA predicted tomato leaf mold with 99% confidence and apple scab with 80%. Each score describes how confident the model was about that particular photo.",
-      "Training across 43 classes": "I extended the PlantVillage dataset with regional examples, including pumpkin leaves. I checked labels, resized the photos to 256 × 256 pixels and varied their rotation and position. That gave me over 100,000 images after augmentation to train a convolutional neural network across 43 classes.",
-      "Getting the model onto a phone": "My first models were too large and slow for everyday phones. I converted the network to TensorFlow Lite and used quantization to store weights at lower precision. The 8 MB model fit inside a roughly 20 MB Kotlin app. On Android phones with 3–4 GB of RAM, inference averaged 0.85 seconds per image.",
+      "Deep learning across 43 classes": "I extended the PlantVillage dataset with regional examples, including pumpkin leaves. I checked labels, resized the photos to 256 × 256 pixels and varied their rotation and position. That gave me over 100,000 images after augmentation to train a convolutional neural network across 43 classes. I trained it with the Adam optimizer and used dropout to reduce overfitting.",
+      "Edge AI on Android": "My first models were too large and slow for everyday phones. I converted the network to TensorFlow Lite and used quantization to store weights at lower precision. The 8 MB model fit inside a roughly 20 MB Kotlin app. On Android phones with 3–4 GB of RAM, inference averaged 0.85 seconds per image.",
       "Explaining the result in Urdu and English": "The app pairs each prediction with a local chatbot that explains symptoms and suggests next steps. Switching to Urdu meant changing the reading direction and finding a font that joined the letters correctly. In usability sessions, local farmers and students highlighted how easy it was to switch languages.",
       "What the test results showed": "I reserved 15% of the dataset for testing. PODDA classified 99.40% of those images correctly. The closest comparison in my thesis was ResNet50 at 99.00% accuracy and 98 MB. For offline use, the biggest gain was saving 90 MB while keeping accuracy high.",
       "Where the model struggled": "The confusion matrix showed that the model sometimes mixed up early and late blight in tomatoes. Most training photos had controlled backgrounds. My next test would use photos from unfamiliar farms, with harsh sunlight, overlapping leaves and busy backgrounds, to measure how well the results hold up in the field."

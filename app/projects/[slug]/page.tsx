@@ -1,8 +1,8 @@
-import { T } from "../../language";
+import { Localized, T } from "../../language";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "../../data";
+import { profile, projects } from "../../data";
 import { Links } from "../../gallery";
 import { meta } from "../../meta";
 type Props = { params: Promise<{ slug: string }> };
@@ -36,7 +36,7 @@ export default async function Project(p: Props) {
         </span>
       ))}
       <Links item={i} />
-      <Image className="wide" width={840} height={400} src={i.image} alt="" />
+      {i.overview && <p className="project-overview"><T>{i.overview}</T></p>}
       {i.metrics && (
         <dl className="project-metrics">
           {i.metrics.map(([value, label]) => (
@@ -47,6 +47,7 @@ export default async function Project(p: Props) {
           ))}
         </dl>
       )}
+      <Image className="wide" width={840} height={400} src={i.image} alt="" />
       {i.features && (
         <div>
           <h2><T>What patients can do 24/7</T></h2>
@@ -88,6 +89,13 @@ export default async function Project(p: Props) {
         />
       ))}
       {i.video && <video controls className="wide" src={i.video} />}
+      <div className="project-contact">
+        <Localized
+          en={<a href={profile.cvs[0].url}>View my CV</a>}
+          de={<a href={profile.cvs[1].url}>Lebenslauf ansehen</a>}
+        />
+        <Link href="/contact"><T>Contact me</T></Link>
+      </div>
     </section>
   );
 }
