@@ -37,6 +37,16 @@ export default async function Project(p: Props) {
       ))}
       <Links item={i} />
       <Image className="wide" width={840} height={400} src={i.image} alt="" />
+      {i.metrics && (
+        <dl className="project-metrics">
+          {i.metrics.map(([value, label]) => (
+            <div key={label}>
+              <dt><T>{label}</T></dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {i.features && (
         <div>
           <h2><T>What patients can do 24/7</T></h2>
@@ -55,6 +65,16 @@ export default async function Project(p: Props) {
           <p>
             <T>{v}</T>
           </p>
+          {i.examples?.after === k && (
+            <div className="project-examples">
+              {i.examples.images.map(([src, caption]) => (
+                <figure key={src}>
+                  <Image src={src} width={498} height={520} alt="" />
+                  <figcaption><T>{caption}</T></figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </div>
       ))}
       {i.shots?.map((s, j) => (
