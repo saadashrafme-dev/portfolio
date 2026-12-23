@@ -231,6 +231,7 @@ export const projects: Item[] = [
     title: "Medical claim rejection prediction",
     category: "Machine Learning",
     image: "/claims.webp",
+    shots: ["/claims-overview.webp", "/claims-detail.webp"],
     featured: true,
     tags: [
       "NLP",
@@ -263,6 +264,7 @@ export const projects: Item[] = [
     title: "Cirrus AI · Call quality analytics",
     category: "Speech analytics",
     image: "/cirrus.webp",
+    shots: ["/cirrus-overview.webp", "/cirrus-detail.webp"],
     featured: true,
     tags: [
       "Speech-to-text",
@@ -274,9 +276,11 @@ export const projects: Item[] = [
     overview: "A patient ends a call expecting a callback. How does that promise reach the person who needs to act on it? I built Cirrus AI at CareCloud to turn recorded conversations into transcripts, quality scores and assigned tasks.",
     sections: {
       "What gets missed after a call": "Reviewers had two jobs. They needed to assess how the agent handled the conversation and identify any work left open. A callback promised in the final seconds of a long recording could mean listening through the entire call to find one sentence.",
+      "From the recording database to the dashboard": "Every call recording goes into a database. The dashboard connects through an API so a reviewer can open a call, listen to the recording and check the transcript, quality score and follow-up task together.",
       "From audio to a quality score": "I connected automatic speech recognition (ASR) with call quality scoring. The transcript gives reviewers the wording of the exchange. The score helps them decide which calls deserve a closer look, and they can use the transcript to check the context behind a rating.",
       "Turning a promise into a task": "Consider this example. A patient asks to move an appointment. The agent replies, “I’ll check with scheduling and call you back this afternoon.” The follow-up task is to check availability and call the patient today. Recording the appointment as rescheduled would be premature.",
       "Less manual review at CareCloud": "Cirrus AI reduced the manual work involved in reviewing calls. Staff could start with a transcript, a quality score and an assigned follow-up. That gave reviewers a specific question to investigate and the person handling the callback a clear next step.",
+      "One possible implementation": "For a dashboard like this, I would use PostgreSQL to link each recording to its transcript, score and tasks by call ID. A Python API built with FastAPI could return a list of calls and load the recording only when selected. React and TypeScript could keep playback and the transcript in sync.",
       "How I would test for missed commitments": "I would compare extracted tasks with a set of calls independently reviewed by staff. I would measure how often the system catches genuine commitments and how often it creates unnecessary tasks. A useful test pair is “I already called” and “I’ll call later.” Only the second leaves a callback open."
     }
   },

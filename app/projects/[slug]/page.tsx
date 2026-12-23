@@ -78,16 +78,23 @@ export default async function Project(p: Props) {
           )}
         </div>
       ))}
-      {i.shots?.map((s, j) => (
-        <Image
-          className="wide"
-          width={1200}
-          height={750}
-          key={s}
-          src={s}
-          alt={i.title + " screenshot " + (j + 1)}
-        />
-      ))}
+      {i.shots && (
+        <div>
+          <h2><T>Dashboard concepts</T></h2>
+          <p><T>These mockups use fictional records and sample metrics. Select an image to enlarge it.</T></p>
+          {i.shots.map((src, index) => (
+            <a key={src} href={src} style={{ display: "block", cursor: "zoom-in" }}>
+              <Image
+                className="wide"
+                width={1800}
+                height={1125}
+                src={src}
+                alt={i.title + (index === 0 ? " dashboard overview" : " record details")}
+              />
+            </a>
+          ))}
+        </div>
+      )}
       {i.video && <video controls className="wide" src={i.video} />}
       <div className="project-contact">
         <Localized
