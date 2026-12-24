@@ -78,6 +78,15 @@ try {
         "/contact",
       ]) {
         await go(route);
+        if (route === "/blog") {
+          assert.equal(await p.locator(".blog-hero").evaluate((el) => el.offsetHeight), height);
+          assert.equal(await p.locator(".blog-hero__image").evaluate(async (img) => {
+            await img.decode();
+            return img.naturalWidth + "x" + img.naturalHeight;
+          }), "1052x586");
+          assert.equal(await p.locator("h1").count(), 1);
+          assert.equal(await p.locator(".blog-hero a[href=\"#articles\"]").count(), 1);
+        }
         await shot(route.slice(1).replace("/", "-") + "-" + width, true);
       }
     }

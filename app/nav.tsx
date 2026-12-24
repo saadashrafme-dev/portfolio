@@ -42,7 +42,7 @@ export default function Nav() {
   }, [path]);
   return (
     <header
-      className={open ? "open" : path === "/" && !scrolled ? "overHero" : ""}
+      className={open ? "open" : (path === "/" || path === "/blog") && !scrolled ? "overHero" : ""}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           set(false);

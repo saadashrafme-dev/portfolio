@@ -97,13 +97,11 @@ export default function Catalog({
     )
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   return (
-    <section className="page">
+    <section className={blog ? "page blog-catalog" : "page"} id={blog ? "articles" : undefined}>
       <small>
         <T>{blog ? "Writing" : "Selected work"}</T>
       </small>
-      <h1>
-        <T>{blog ? "Blogs" : "Projects"}</T>
-      </h1>
+      {blog ? <h2><T>Blogs</T></h2> : <h1><T>Projects</T></h1>}
       <label className="search">
         <Search size={20} />
         <input

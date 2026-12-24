@@ -1527,3 +1527,110 @@ html:lang(de) :is(h1, h2, h3) {
     padding: 9px;
   }
 }
+
+/* Full-screen editorial hero for the blog index only. */
+.blog-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(90px, 12vh, 132px) 7% clamp(50px, 8vh, 90px);
+  border: 0;
+  background: #041424;
+  color: #fff;
+  --gold: #ffc386;
+  --blue: #82e7e6;
+}
+.blog-hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center center;
+}
+.blog-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, transparent 26%, #03132220 45%, #031322c4 64%, #031322ed 100%),
+    linear-gradient(#02132473, transparent 20%, transparent 74%, #02132459);
+  pointer-events: none;
+}
+.blog-hero__content {
+  width: min(41%, 650px);
+}
+.blog-hero__content small {
+  margin-bottom: 20px;
+}
+.blog-hero__content h1 {
+  font-size: clamp(50px, 5.7vw, 94px);
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+  margin: 0 0 24px;
+  max-width: 9.5em;
+}
+.blog-hero__content p {
+  color: #dfedf7;
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1.65;
+  max-width: 30em;
+  margin: 0 0 32px;
+}
+.blog-hero__cta {
+  background: #82e7e6;
+  color: #062035;
+}
+.blog-hero__cta:hover {
+  background: #fff;
+  color: #062035;
+}
+.blog-catalog.page {
+  padding-top: clamp(55px, 7vw, 100px);
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .blog-hero {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 86px 6.5% clamp(38px, 7vh, 72px);
+  }
+  .blog-hero__image {
+    object-position: 28% center;
+  }
+  .blog-hero::after {
+    background: linear-gradient(#02132591 0%, transparent 18%, #02132518 33%, #011525b8 53%, #031424f0 74%, #031424 100%);
+  }
+  .blog-hero__content {
+    width: 100%;
+    max-width: 630px;
+  }
+  .blog-hero__content h1 {
+    font-size: clamp(42px, 9.6vw, 72px);
+    margin-bottom: 18px;
+  }
+  .blog-hero__content p {
+    font-size: clamp(16px, 3.8vw, 21px);
+    margin-bottom: 22px;
+  }
+  .blog-hero__content small {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .blog-hero {
+    padding-top: 76px;
+    padding-bottom: 26px;
+  }
+  .blog-hero__content h1 {
+    font-size: clamp(36px, 8.9vw, 48px);
+    margin-bottom: 12px;
+  }
+  .blog-hero__content p {
+    line-height: 1.5;
+    margin-bottom: 17px;
+  }
+}
