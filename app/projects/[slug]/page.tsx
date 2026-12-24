@@ -5,6 +5,7 @@ import Link from "next/link";
 import { profile, projects } from "../../data";
 import { Links } from "../../gallery";
 import { meta } from "../../meta";
+import PoddaCaseStudy from "../../podda-case-study";
 type Props = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
@@ -14,7 +15,7 @@ async function find({ params }: Props) {
 }
 export async function generateMetadata(p: Props) {
   const i = await find(p);
-  return meta(i.title, "/projects/" + i.slug, i.summary, i.example);
+  return meta(i.title, "/projects/" + i.slug, i.summary, i.example, i.slug === "podda" ? i.image : undefined);
 }
 export default async function Project(p: Props) {
   const i = await find(p);
@@ -58,7 +59,7 @@ export default async function Project(p: Props) {
           </ul>
         </div>
       )}
-      {Object.entries(i.sections || {}).map(([k, v]) => (
+      {i.slug === "podda" ? <PoddaCaseStudy /> : Object.entries(i.sections || {}).map(([k, v]) => (
         <div key={k}>
           <h2>
             <T>{k}</T>

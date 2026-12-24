@@ -71,6 +71,7 @@ try {
       for (const route of [
         "/projects",
         "/projects/voice-agents",
+        "/projects/podda",
         "/blog",
         "/blog/similarity",
         "/blog/transformers",
@@ -112,6 +113,15 @@ try {
     assert((await p.locator("article").count()) < links.length);
     for (const path of links) await go(path);
   }
+  await go("/projects/podda");
+  assert((await p.locator(".case-study-prose table").count()) >= 7);
+  assert((await p.locator(".case-study-prose .katex").count()) >= 10);
+  assert.equal(await p.locator(".case-study-prose .case-figure").count(), 7);
+  assert.equal(await p.locator(".case-study-toc a").count(), 12);
+  await p.locator('.languages button[lang="de"]').click();
+  await p.getByRole("heading", { name: "CNN-Architektur für mobile Geräte" }).waitFor();
+  await check();
+  await p.locator('.languages button[lang="en"]').click();
   await go("/blog/similarity");
   await p.waitForSelector(".katex");
   await p.click("pre button");
