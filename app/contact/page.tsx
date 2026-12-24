@@ -26,6 +26,9 @@ export default function Contact() {
             opportunity?
           </T>
         </p>
+        <p>
+          <T>Phone</T>: <a href="tel:+491791787676">+49 179 1787676</a>
+        </p>
         {profile.socials.map((s) => (
           <p key={s.url}>
             <a href={s.url}>{s.name} ↗</a>

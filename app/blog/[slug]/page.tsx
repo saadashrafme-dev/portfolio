@@ -22,10 +22,10 @@ async function find({ params }: Props) {
 }
 export async function generateMetadata(p: Props) {
   const { item: i } = await find(p);
-  return meta(i.title, "/blog/" + i.slug, i.summary, i.example);
+  return meta(i.title, "/blog/" + i.slug, i.summary, i.example, i.image);
 }
 export default async function Post(p: Props) {
-  const { item: i, content } = await find(p);
+  const { item: i, content, contentDe } = await find(p);
   const headings = Array.from(
     content.replace(/```[^]*?```/g, "").matchAll(/^## (.+)$/gm),
     (m) => m[1],
@@ -114,7 +114,7 @@ export default async function Post(p: Props) {
       <div className="prose">
         <Localized
           en={renderArticle(content)}
-          de={renderArticle(translateArticle(content))}
+          de={renderArticle(contentDe ?? translateArticle(content))}
         />
       </div>
       <Copy />

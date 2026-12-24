@@ -5,7 +5,7 @@ import type { Item } from "./data";
 const dir = path.join(process.cwd(), "content");
 export const posts = fs
   .readdirSync(dir)
-  .filter((f) => f.endsWith(".md"))
+  .filter((f) => f.endsWith(".md") && !f.endsWith(".de.md"))
   .flatMap((file) => {
     const { data, content } = matter(
       fs.readFileSync(path.join(dir, file), "utf8"),
@@ -17,7 +17,11 @@ export const posts = fs
       example: data.status !== "published",
       minutes: Math.max(1, Math.ceil(content.trim().split(/\s+/).length / 210)),
     };
-    return [{ item, content }];
+    const deFile = path.join(dir, item.slug + ".de.md");
+    const contentDe = fs.existsSync(deFile)
+      ? fs.readFileSync(deFile, "utf8")
+      : undefined;
+    return [{ item, content, contentDe }];
   })
   .sort((a, b) => (b.item.date || "").localeCompare(a.item.date || ""));
 export const articles = posts.map((p) => p.item);

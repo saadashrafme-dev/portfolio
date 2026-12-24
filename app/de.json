@@ -235,5 +235,21 @@
   "Response latency fell from 3 seconds to 0.2 seconds": "Die Antwortzeit sank von 3 auf 0,2 Sekunden",
   "I reworked the audio pipeline to shorten the pause between the patient finishing a sentence and the agent starting its reply.": "Ich überarbeitete die Audioverarbeitung, um die Pause zwischen dem Satzende und dem Beginn der Antwort zu verkürzen.",
   "When background noise triggered a reply": "Wenn Hintergrundgeräusche eine Antwort auslösten",
-  "The agent sometimes mistook background noise for a caller speaking and answered during a pause. One way to fix this is to suppress background noise before transcription, then use voice activity detection (VAD) to check for sustained speech. A brief sound like a door closing should leave the agent listening instead of triggering a reply.": "Der Assistent hielt Hintergrundgeräusche manchmal für Sprache und antwortete in einer Gesprächspause. Eine mögliche Lösung ist, Störgeräusche vor der Transkription zu filtern und anschließend per Sprachaktivitätserkennung (VAD) auf anhaltende Sprache zu prüfen. Bei einem kurzen Geräusch wie einer zufallenden Tür sollte der Assistent weiter zuhören."
+  "The agent sometimes mistook background noise for a caller speaking and answered during a pause. One way to fix this is to suppress background noise before transcription, then use voice activity detection (VAD) to check for sustained speech. A brief sound like a door closing should leave the agent listening instead of triggering a reply.": "Der Assistent hielt Hintergrundgeräusche manchmal für Sprache und antwortete in einer Gesprächspause. Eine mögliche Lösung ist, Störgeräusche vor der Transkription zu filtern und anschließend per Sprachaktivitätserkennung (VAD) auf anhaltende Sprache zu prüfen. Bei einem kurzen Geräusch wie einer zufallenden Tür sollte der Assistent weiter zuhören.",
+  "How Transformers work: attention, training and why newer models can lose": "Wie Transformer funktionieren: Attention, Training und warum neuere Modelle verlieren können",
+  "A visual guide to self-attention, model architecture, and why training data and compute can matter more than release dates.": "Ein visueller Leitfaden zu Self-Attention, Modellarchitektur und der Bedeutung von Trainingsdaten und Rechenaufwand.",
+  "Phone": "Telefon",
+  "Transformers": "Transformer",
+  "Self-attention": "Self-Attention",
+  "Model training": "Modelltraining",
+  "From text to numerical representations": "Vom Text zu numerischen Darstellungen",
+  "How self-attention works": "So funktioniert Self-Attention",
+  "A worked numerical example": "Ein numerisches Rechenbeispiel",
+  "Inside a Transformer block": "Aufbau eines Transformer-Blocks",
+  "Three common Transformer architectures": "Drei verbreitete Transformer-Architekturen",
+  "How Transformers learn": "Wie Transformer lernen",
+  "Why a bigger or newer model can perform worse": "Warum größere oder neuere Modelle schlechter sein können",
+  "Why older models can remain competitive": "Warum ältere Modelle konkurrenzfähig bleiben",
+  "The engineering takeaway": "Was bedeutet das für die Praxis?",
+  "Research papers and further reading": "Forschungsarbeiten und weitere Literatur"
 }

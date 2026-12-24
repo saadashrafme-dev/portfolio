@@ -3,6 +3,7 @@ export function meta(
   path: string,
   description = "Explore Saad Ashraf’s work in AI, data science and software engineering.",
   example = false,
+  image = "/hero.webp",
 ) {
   const url = process.env.SITE_URL;
   return {
@@ -13,7 +14,7 @@ export function meta(
     openGraph: {
       title: title + " | Saad Ashraf",
       description,
-      images: url ? [url + "/hero.webp"] : [],
+      images: url ? [url + image] : [],
     },
   };
 }

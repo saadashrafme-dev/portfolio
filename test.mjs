@@ -73,6 +73,7 @@ try {
         "/projects/voice-agents",
         "/blog",
         "/blog/similarity",
+        "/blog/transformers",
         "/contact",
       ]) {
         await go(route);
@@ -101,14 +102,14 @@ try {
     const links = await p
       .locator("article > a")
       .evaluateAll((a) => a.map((e) => e.pathname));
-    assert.equal(links.length, 3);
+    assert.equal(links.length, 4);
     await p.fill("input", "zzzzzzz");
     await p.waitForSelector("[role=status]");
     await p.fill("input", route === "/blog" ? "rolling" : "livekit");
     assert.equal(await p.locator("article").count(), 1);
     await p.fill("input", "");
     await p.locator(".filters button").nth(1).click();
-    assert((await p.locator("article").count()) < 3);
+    assert((await p.locator("article").count()) < links.length);
     for (const path of links) await go(path);
   }
   await go("/blog/similarity");
@@ -119,7 +120,17 @@ try {
       "def cosine",
     ),
   );
+  await go("/blog/transformers");
+  assert((await p.locator(".prose table").count()) >= 5);
+  assert((await p.locator(".prose .katex").count()) >= 3);
+  assert.equal(await p.locator('.prose img[src^="/blog-transformer-"]').count(), 2);
+  assert.equal(await p.locator('.prose a[href="https://arxiv.org/abs/1706.03762"]').count(), 2);
+  await p.locator('.languages button[lang="de"]').click();
+  await p.getByRole("heading", { name: "So funktioniert Self-Attention" }).waitFor();
+  await check();
+  await p.locator('.languages button[lang="en"]').click();
   await go("/contact");
+  assert.equal(await p.locator('a[href="tel:+491791787676"]').innerText(), "+49 179 1787676");
   await p.click("form button");
   assert(await p.locator("form").evaluate((f) => !f.checkValidity()));
   assert.equal(

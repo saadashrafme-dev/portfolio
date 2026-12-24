@@ -251,7 +251,7 @@ export default function Home() {
         <h2>
           <T>Latest blogs</T>
         </h2>
-        <Gallery items={selection(articles).slice(0, 3)} blog />
+        <Gallery items={articles.slice(0, 3)} blog />
         <Link className="btn outline" href="/blog">
           <T>View All Blogs ↗</T>
         </Link>
