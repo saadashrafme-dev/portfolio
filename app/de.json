@@ -255,5 +255,8 @@
   "AI, under the hood.": "KI unter der Lupe.",
   "Blog / Research & insights": "Blog / Forschung und Einblicke",
   "Practical notes on machine learning, data science and engineering, grounded in mathematics, research and real projects.": "Praxisnahe Beiträge zu maschinellem Lernen, Data Science und Softwareentwicklung mit Mathematik, Forschung und realen Projekten.",
-  "Explore articles": "Beiträge entdecken"
+  "Explore articles": "Beiträge entdecken",
+  "Reported response latency": "Berichtete Antwortlatenz",
+  "Calculated latency reduction": "Berechnete Latenzreduktion",
+  "Previous / new latency ratio": "Verhältnis vorherige / neue Latenz"
 }

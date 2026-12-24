@@ -193,6 +193,11 @@ export const projects: Item[] = [
     image: "/voice-orb.webp",
     featured: true,
     tags: ["LiveKit", "Deepgram", "n8n"],
+    metrics: [
+      ["3 s → 0.2 s", "Reported response latency"],
+      ["93.3%", "Calculated latency reduction"],
+      ["15×", "Previous / new latency ratio"],
+    ],
     summary:
       "At CareCloud, I built a voice agent that manages appointments around the clock and sends prescription and lab requests to the care team.",
     features: [

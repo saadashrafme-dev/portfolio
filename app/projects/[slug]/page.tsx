@@ -5,7 +5,7 @@ import Link from "next/link";
 import { profile, projects } from "../../data";
 import { Links } from "../../gallery";
 import { meta } from "../../meta";
-import PoddaCaseStudy from "../../podda-case-study";
+import ProjectCaseStudy, { isCaseStudy } from "../../podda-case-study";
 type Props = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
@@ -15,7 +15,7 @@ async function find({ params }: Props) {
 }
 export async function generateMetadata(p: Props) {
   const i = await find(p);
-  return meta(i.title, "/projects/" + i.slug, i.summary, i.example, i.slug === "podda" ? i.image : undefined);
+  return meta(i.title, "/projects/" + i.slug, i.summary, i.example, i.image);
 }
 export default async function Project(p: Props) {
   const i = await find(p);
@@ -37,7 +37,7 @@ export default async function Project(p: Props) {
         </span>
       ))}
       <Links item={i} />
-      {i.overview && <p className="project-overview"><T>{i.overview}</T></p>}
+      {(i.overview || i.summary) && <p className="project-overview"><T>{i.overview || i.summary}</T></p>}
       {i.metrics && (
         <dl className="project-metrics">
           {i.metrics.map(([value, label]) => (
@@ -59,7 +59,7 @@ export default async function Project(p: Props) {
           </ul>
         </div>
       )}
-      {i.slug === "podda" ? <PoddaCaseStudy /> : Object.entries(i.sections || {}).map(([k, v]) => (
+      {isCaseStudy(i.slug) ? <ProjectCaseStudy slug={i.slug} /> : Object.entries(i.sections || {}).map(([k, v]) => (
         <div key={k}>
           <h2>
             <T>{k}</T>
@@ -79,7 +79,7 @@ export default async function Project(p: Props) {
           )}
         </div>
       ))}
-      {i.shots && (
+      {i.shots && !isCaseStudy(i.slug) && (
         <div>
           <h2><T>Dashboard concepts</T></h2>
           <p><T>These mockups use fictional records and sample metrics. Select an image to enlarge it.</T></p>

@@ -1634,3 +1634,15 @@ html:lang(de) :is(h1, h2, h3) {
     margin-bottom: 17px;
   }
 }
+
+/* Other engineering case studies use the portfolio's blue accent. */
+.case-study:not(.case-study--podda) .case-study-toc { background: #e7eefb; border-color: #b7cce7; }
+.case-study:not(.case-study--podda) .case-study-prose th { background: #e1ecfb; }
+.case-study:not(.case-study--podda) .case-study-prose th,
+.case-study:not(.case-study--podda) .case-study-prose td { border-color: #bccde3; }
+.case-study:not(.case-study--podda) .case-study-prose tbody tr:nth-child(even) { background: #f0f5fc; }
+.case-study:not(.case-study--podda) .case-figure img { border-color: #b8cce8; }
+.case-study:not(.case-study--podda) .case-study-prose p > em { color: #35597c; }
+.case-study:not(.case-study--podda) .case-study-prose table { max-width: 100%; }
+.case-study:not(.case-study--podda) .case-study-prose,
+.case-study:not(.case-study--podda) .katex-display { min-width: 0; max-width: 100%; }
