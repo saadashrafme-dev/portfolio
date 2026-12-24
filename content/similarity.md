@@ -3,7 +3,7 @@ title: When direction matters more than distance
 category: Machine Learning
 status: example
 featured: true
-image: /search.svg
+image: /blog-similarity.webp
 summary: A two-vector example explains what cosine similarity keeps and what it discards.
 ---
 ## Compare two vectors

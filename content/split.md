@@ -1,7 +1,7 @@
 ---
 title: Keep tomorrow out of the training set
 category: Machine Learning
-image: /drift.svg
+image: /blog-split.webp
 status: example
 summary: Why a date boundary changes how you evaluate a forecast.
 ---

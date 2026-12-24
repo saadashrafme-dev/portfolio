@@ -1,7 +1,7 @@
 ---
 title: What a rolling mean can hide
 category: Data Science
-image: /signal.svg
+image: /blog-windows.webp
 status: example
 summary: Follow a single spike through two smoothing windows.
 ---
