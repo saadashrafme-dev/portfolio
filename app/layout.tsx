@@ -12,6 +12,10 @@ export const metadata = {
   title: { default: "Saad Ashraf | AI Engineer", template: "%s | Saad Ashraf" },
   description:
     "AI engineering, machine learning and data science projects and notes by Saad Ashraf.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "96x96" }],
+    shortcut: "/favicon.ico",
+  },
   ...(domain ? { metadataBase: new URL(domain) } : {}),
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

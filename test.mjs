@@ -93,6 +93,9 @@ try {
   }
   await p.emulateMedia({ reducedMotion: "reduce" });
   await go("/");
+  assert.equal(await p.locator('link[rel="icon"][href="/favicon.png"]').count(), 1);
+  assert((await p.request.get("/favicon.png")).ok());
+  assert((await p.request.get("/favicon.ico")).ok());
   assert.equal(
     await p.locator("h1").evaluate((e) => getComputedStyle(e).animationName),
     "none",
