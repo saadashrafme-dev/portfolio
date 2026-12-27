@@ -10,6 +10,7 @@ import hljs from "highlight.js";
 import "highlight.js/styles/github-dark.css";
 import "katex/dist/katex.min.css";
 import Copy from "../copy";
+import ArticleMedia from "../article-media";
 import { articles, posts } from "../../posts";
 import { Gallery } from "../../gallery";
 import { meta } from "../../meta";
@@ -94,7 +95,7 @@ export default async function Post(p: Props) {
         </T>{" "}
         · {i.minutes} <T>min read</T>
       </p>
-      <Image className="wide" src={i.image} alt="" width={840} height={400} />
+      {i.video ? <ArticleMedia image={i.image} video={i.video} /> : <Image className="wide" src={i.image} alt="" width={840} height={400} />}
       {headings.length > 0 && (
         <aside>
           <h3>

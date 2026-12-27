@@ -1646,3 +1646,82 @@ html:lang(de) :is(h1, h2, h3) {
 .case-study:not(.case-study--podda) .case-study-prose table { max-width: 100%; }
 .case-study:not(.case-study--podda) .case-study-prose,
 .case-study:not(.case-study--podda) .katex-display { min-width: 0; max-width: 100%; }
+
+/* Article media carousel: keep the original cover as the first slide. */
+.article-media {
+  margin: 30px 0;
+}
+.article-media-viewport {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 21 / 10;
+  border-radius: 6px;
+  background: #0b1927;
+  touch-action: pan-y;
+}
+.article-media-viewport.is-video {
+  aspect-ratio: 4 / 5;
+  max-height: min(660px, 75svh);
+}
+.article-media-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: transform 0.35s ease;
+}
+.article-media-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.article-media-slide img,
+.article-media-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.article-media-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.article-media-controls button {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #13565e;
+  background: #f1f8f8;
+  border: 1px solid #b7cbd3;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.article-media-controls button[aria-pressed="true"] {
+  color: white;
+  background: #13565e;
+  border-color: #13565e;
+}
+.article-media-controls button:focus-visible {
+  outline: 2px solid #13565e;
+  outline-offset: 3px;
+}
+.article-media-count {
+  color: #48606a;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.article-media-hint {
+  font-size: 13px;
+  margin: 8px 0 0;
+  text-align: center;
+  color: #48606a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-media-track { transition: none; }
+}

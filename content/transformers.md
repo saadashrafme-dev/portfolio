@@ -6,6 +6,7 @@ date: "2026-12-24"
 status: published
 featured: true
 image: /blog-transformers.webp
+video: /transformer-animation.mp4
 tags: [Transformers, Self-attention, LLMs, Model training]
 ---
 
